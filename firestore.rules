@@ -1,0 +1,28 @@
+rules_version = '2';
+
+// Regras do Firestore para o painel /wp-admin.
+// - cms/public: lido por qualquer visitante (o site precisa ler as tags para inseri-las).
+// - cms/state e cms_log: somente os usuários administradores autenticados leem e gravam.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function admin() {
+      return request.auth != null
+        && request.auth.token.email in ["deckerdigital@gmail.com", "sitedrhenriqueabbade@gmail.com"];
+    }
+
+    match /cms/public {
+      allow read: if true;
+      allow write: if admin();
+    }
+
+    match /cms/state {
+      allow read, write: if admin();
+    }
+
+    match /cms_log/{registro} {
+      allow read, create: if admin();
+      allow update, delete: if false;
+    }
+  }
+}

@@ -1,0 +1,136 @@
+/* Complementos visuais das telas de plugins (o restante usa o CSS original do WordPress) */
+
+/* Cor de destaque do esquema padrão (mesmos valores de fallback usados no CSS do WordPress 7.0) */
+body {
+  --wp-admin-theme-color: #3858e9;
+  --wp-admin-theme-color--rgb: 56, 88, 233;
+  --wp-admin-theme-color-darker-10: #2145e6;
+  --wp-admin-theme-color-darker-10--rgb: 33, 69, 230;
+  --wp-admin-theme-color-darker-20: #183ad6;
+  --wp-admin-theme-color-darker-20--rgb: 24, 58, 214;
+  --wp-admin-border-width-focus: 2px;
+}
+
+/* Ícones SVG de plugins: cor no item atual e no hover, como faz o svg-painter do WordPress */
+#adminmenu li.wp-has-current-submenu .wp-menu-image.svg,
+#adminmenu li.current .wp-menu-image.svg { filter: brightness(0) invert(1); }
+#adminmenu li.menu-top:not(.wp-has-current-submenu):not(.current):hover .wp-menu-image.svg,
+#adminmenu li.opensub:not(.wp-has-current-submenu) .wp-menu-image.svg {
+  filter: brightness(0) saturate(100%) invert(68%) sepia(38%) saturate(745%) hue-rotate(180deg) brightness(96%) contrast(88%);
+}
+
+/* Barra de administração: itens de plugins e paleta de comandos */
+#wpadminbar .cms-ab-svg { float: left; display: block; width: 20px !important; height: 20px !important; padding: 0 !important; margin: 6px 6px 0 0 !important; background-repeat: no-repeat; background-position: center; background-size: 20px 20px; }
+#wpadminbar .cms-ab-svg:before { content: none !important; }
+#wpadminbar #wp-admin-bar-litespeed-menu .cms-ab-svg { margin-right: 0 !important; }
+#wpadminbar #wp-admin-bar-command-palette .ab-icon:before { content: "\f179"; top: 2px; }
+#wpadminbar #wp-admin-bar-command-palette .ab-label { font-size: 13px; }
+#wpadminbar li:hover .cms-ab-svg { filter: brightness(0) saturate(100%) invert(68%) sepia(38%) saturate(745%) hue-rotate(180deg) brightness(96%) contrast(88%); }
+@media screen and (max-width: 782px) {
+  #wpadminbar #wp-admin-bar-command-palette, #wpadminbar #wp-admin-bar-code-snippets, #wpadminbar #wp-admin-bar-litespeed-menu,
+  #wpadminbar #wp-admin-bar-rank-math, #wpadminbar #wp-admin-bar-updraft_admin_node, #wpadminbar #wp-admin-bar-google-site-kit { display: none; }
+}
+
+/* Painel: aviso de atualização acima do título, como no WordPress */
+.index-php .update-nag { margin: 15px 0 5px; }
+.index-php .wrap > h1 { margin-top: 10px; }
+
+/* Aviso do UpdraftPlus */
+.updraft-ad-container.notice { border-left-color: #00a32a; background: #e8f5ec; padding: 0; }
+.cms-updraft-notice { display: flex; gap: 24px; padding: 12px 16px 14px; position: relative; }
+.cms-updraft-text { flex: 1; }
+.cms-updraft-text h3 { margin: 6px 0 14px; font-size: 1.1em; }
+.cms-updraft-text p { margin: 6px 0; padding: 0; font-size: 12.5px; }
+.cms-updraft-logo { width: 170px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+.cms-updraft-logo img { width: 150px; height: 150px; }
+.cms-updraft-logo span { color: #db6939; font-size: 26px; font-weight: 700; letter-spacing: -.5px; }
+.cms-updraft-dismiss { position: absolute; right: 12px; bottom: 10px; font-size: 12px; }
+.cms-updraft-dismiss.cms-topo { bottom: auto; top: 8px; }
+.updraft-ad-container .notice-dismiss { display: none; }
+@media (max-width: 960px) { .cms-updraft-logo, .cms-updraft-dismiss.cms-topo { display: none; } }
+
+/* Widget do Rank Math */
+.cms-rm-title { display: inline-flex; align-items: center; gap: 6px; }
+
+.rank-math-blog-title { font-weight: 600; font-size: 14px; margin: 4px 0 10px; }
+.rank-math-blog-list { margin: 0; list-style: none; }
+.rank-math-blog-list li { margin: 0 0 8px; }
+.rank-math-new-badge { display: inline-block; background: #7038b8; color: #fff; font-size: 10px; font-weight: 600; text-transform: uppercase; padding: 0 5px; border-radius: 2px; line-height: 16px; vertical-align: 1px; }
+.rank-math-widget-footer { border-top: 1px solid #f0f0f1; margin: 12px -12px -12px; padding: 10px 12px; display: flex; gap: 14px; }
+.rank-math-widget-footer .dashicons { font-size: 14px; width: 14px; height: 14px; vertical-align: -2px; }
+.rank-math-widget-footer .cms-rm-pro { color: #e64242; font-weight: 600; margin-left: auto; }
+
+/* Biblioteca de mídia (grade) */
+.cms-media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; margin: 16px 0; padding: 0; list-style: none; }
+.cms-media-grid .attachment { width: auto !important; margin: 0 !important; float: none !important; }
+.cms-media-grid .attachment-preview { aspect-ratio: 1; box-shadow: inset 0 0 15px rgba(0,0,0,.1), inset 0 0 0 1px rgba(0,0,0,.05); background: #f0f0f1; overflow: hidden; }
+.cms-media-grid img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cms-media-count { text-align: center; color: #646970; }
+
+/* Temas */
+.cms-theme-shot { display: flex !important; align-items: center; justify-content: center; font-size: 28px; font-weight: 600; }
+.cms-theme-shot span { position: static !important; }
+.theme-browser .theme .cms-theme-site img { height: 100%; object-fit: cover; object-position: 70% center; }
+.cms-theme-ttf { background: #f6f3ee !important; color: #111; font-family: Georgia, serif; }
+
+/* Histórico de códigos */
+.cms-publico { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.cms-publico-bloco { background: #fff; border: 1px solid #c3c4c7; padding: 0 12px 12px; min-width: 0; }
+.cms-publico-bloco pre, .cms-log-code { white-space: pre-wrap; word-break: break-all; background: #f6f7f7; padding: 10px; max-height: 260px; overflow: auto; font-size: 12px; margin: 0; }
+@media (max-width: 960px) { .cms-publico { grid-template-columns: 1fr; } }
+
+/* ---------------------------------------------------------------- WPCode */
+.cms-wpcode #wpbody-content { padding-bottom: 40px; }
+.cms-wpcode-header { background: #fff; margin: 0 0 0 -20px; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #e2e4e7; }
+.cms-wpcode-header-left { display: flex; align-items: center; gap: 14px; }
+.cms-wpcode-logo { height: 26px; width: auto; }
+.cms-wpcode-sep { width: 1px; height: 22px; background: #dcdcde; }
+.cms-wpcode-title { font-size: 15px; font-weight: 600; color: #3c434a; }
+.cms-wpcode-help { color: #8c8f94; text-decoration: none; }
+.cms-wpcode-tabs { background: #fff; margin: 0 0 0 -20px; padding: 0 20px; border-bottom: 1px solid #e2e4e7; display: flex; gap: 22px; overflow-x: auto; }
+.cms-wpcode-tabs a { display: block; padding: 14px 0 12px; color: #50575e; text-decoration: none; font-size: 14px; border-bottom: 3px solid transparent; white-space: nowrap; }
+.cms-wpcode-tabs a.active, .cms-wpcode-tabs a:hover { color: #1d2327; border-bottom-color: #3568b7; }
+.cms-wpcode-wrap { max-width: 1100px; }
+.cms-wpcode-metabox { background: #fff; border: 1px solid #e2e4e7; border-radius: 4px; padding: 20px 24px 24px; margin: 20px 0; }
+.cms-wpcode-metabox h2 { margin: 0 0 4px; font-size: 18px; color: #1d2327; }
+.cms-wpcode-help-text { margin: 0 0 14px; color: #646970; }
+.cms-wpcode-metabox .CodeMirror { height: 220px; border: 1px solid #dcdcde; border-radius: 3px; }
+.cms-wpcode-submit { text-align: right; }
+.cms-wpcode-button { display: inline-block; background: #3568b7; color: #fff; border: 0; border-radius: 4px; padding: 11px 22px; font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: none; }
+.cms-wpcode-button:hover, .cms-wpcode-button:focus { background: #2c5899; color: #fff; }
+.cms-wpcode-empty { background: #fff; border: 1px solid #e2e4e7; border-radius: 4px; padding: 30px; margin: 20px 0; }
+.cms-wpcode-empty h2 { margin-top: 0; }
+
+/* ---------------------------------------------------------------- Code Snippets */
+.code-snippets-admin .snippet-activation-switch { display: inline-block; width: 30px; height: 16px; border-radius: 10px; background: #a7aaad; position: relative; vertical-align: middle; }
+.code-snippets-admin .snippet-activation-switch::after { content: ""; position: absolute; width: 12px; height: 12px; top: 2px; left: 2px; border-radius: 50%; background: #fff; transition: left .15s; }
+.code-snippets-admin .active-snippet .snippet-activation-switch { background: #2271b1; }
+.code-snippets-admin .active-snippet .snippet-activation-switch::after { left: 16px; }
+.code-snippets-admin .column-activate { width: 40px; }
+.code-snippets-admin .badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 6px; border-radius: 3px; background: #dcdcde; color: #1d2327; }
+.code-snippets-admin .php-badge { background: #e1d6f5; } .code-snippets-admin .html-badge { background: #fbe0c4; }
+.code-snippets-admin .css-badge { background: #d6e9f8; } .code-snippets-admin .js-badge { background: #f9f0b9; }
+.cms-snippet-form .nav-tab .badge { font-size: 10px; margin-left: 4px; }
+.cms-snippet-form .snippet-editor .CodeMirror { height: 360px; border: 1px solid #c3c4c7; }
+.cms-snippet-form #titlediv { margin-bottom: 14px; }
+
+/* ---------------------------------------------------------------- Site Kit */
+.cms-gsk-header { background: #fff; margin: 0 0 0 -20px; padding: 14px 24px; border-bottom: 1px solid #ebeef0; }
+.cms-gsk-logo { display: inline-flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 500; color: #161b18; font-family: "Google Sans", Roboto, Arial, sans-serif; }
+.cms-gsk-wrap { max-width: 880px; }
+.cms-gsk-card { background: #fff; border-radius: 16px; padding: 28px 32px; margin: 24px 0; box-shadow: 0 1px 3px rgba(0,0,0,.08); font-family: Roboto, Arial, sans-serif; }
+.cms-gsk-card h2 { font-size: 24px; font-weight: 400; margin: 0 0 8px; font-family: "Google Sans", Roboto, Arial, sans-serif; }
+.cms-gsk-card > p { color: #5f6368; font-size: 14px; margin: 0 0 20px; }
+.cms-gsk-field { margin: 0 0 18px; }
+.cms-gsk-field label { display: block; font-weight: 500; margin-bottom: 6px; }
+.cms-gsk-field input { width: 100%; max-width: 420px; padding: 8px 12px !important; border-radius: 8px !important; font-family: monospace; }
+.cms-gsk-field p { margin: 6px 0 0; color: #5f6368; font-size: 12px; }
+.cms-gsk-button { background: #3c7251; color: #fff; border: 0; border-radius: 100px; padding: 10px 24px; font-size: 14px; font-weight: 500; cursor: pointer; }
+.cms-gsk-button:hover { background: #2f5b40; }
+.cms-gsk-link { background: none; border: 0; color: #3c7251; cursor: pointer; margin-left: 12px; font-size: 14px; }
+
+/* Editor de tema: altura do CodeMirror como no WordPress */
+.theme-editor-php #template .CodeMirror { height: calc(100vh - 220px); min-height: 400px; }
+
+/* Atraso de carregamento entre telas: cursor de espera enquanto a "página" carrega */
+html.cms-carregando, html.cms-carregando * { cursor: progress !important; }
