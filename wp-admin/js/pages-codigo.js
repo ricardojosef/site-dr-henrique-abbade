@@ -3,6 +3,7 @@
 import { store, agora } from "./store.js";
 import { esc, aviso, postbox, editorCodigo, dataCurta, espera } from "./ui.js";
 import { THEME, THEME_FILES, PRISTINE } from "./theme-files.js";
+import { conteudoWpcode } from "./pages-plugins.js";
 
 const IMG = "images/plugins/";
 const ativo = (slug) => !!(store.state.plugins[slug] && store.state.plugins[slug].active);
@@ -176,27 +177,8 @@ export function paginaPlugins(ctx) {
 export function paginaInstalarPlugins(ctx) {
   const termo = ctx.q.get("s") || "";
   const aba = termo ? "search" : ctx.q.get("tab") || "featured";
-  const repo = Object.keys(CATALOGO).filter((s) => CATALOGO[s].instalacoes);
-  // Busca por relevância: ignora palavras curtas/comuns e exige que boa parte dos termos apareça
-  const VAZIAS = new Set(["and", "the", "for", "with", "de", "da", "do", "das", "dos", "e", "a", "o", "para", "com", "no", "na", "plugin", "wordpress", "wp"]);
-  const filtrar = (t) => {
-    const palavras = t.toLowerCase().split(/[\s,]+/).filter((w) => w.length > 1 && !VAZIAS.has(w));
-    if (!palavras.length) return [];
-    const pontos = (s) => {
-      const p = CATALOGO[s];
-      const forte = `${p.nome} ${p.tags} ${p.curto || ""}`.toLowerCase();
-      const fraco = `${p.desc} ${p.autor}`.toLowerCase();
-      return palavras.reduce((n, w) => n + (forte.includes(w) ? 2 : fraco.includes(w) ? 1 : 0), 0);
-    };
-    const minimo = Math.max(1, Math.ceil(palavras.length * 0.6));
-    return repo
-      .map((s) => [s, pontos(s)])
-      .filter(([s, n]) => palavras.filter((w) => `${CATALOGO[s].nome} ${CATALOGO[s].tags} ${CATALOGO[s].desc}`.toLowerCase().includes(w)).length >= minimo && n > 0)
-      .sort((a, b) => b[1] - a[1])
-      .map(([s]) => s);
-  };
   const ordem = { featured: DESTAQUE, popular: [...DESTAQUE].reverse(), recommended: ["google-site-kit", "insert-headers-and-footers", "wordpress-seo", "wp-mail-smtp", "wordfence"], favorites: [] };
-  const lista = aba === "search" ? filtrar(termo) : ordem[aba] || DESTAQUE;
+  const lista = aba === "search" ? [] : ordem[aba] || DESTAQUE;
 
   const card = (s) => {
     const p = CATALOGO[s];
@@ -248,10 +230,10 @@ export function paginaInstalarPlugins(ctx) {
   <form id="plugin-filter" method="post">
     <div class="wp-list-table widefat plugin-install">
       <h2 class="screen-reader-text">Lista de plugins</h2>
-      <div id="the-list">${aba === "favorites" ? "" : lista.length ? lista.map(card).join("") : '<div class="no-plugin-results">Nenhum plugin encontrado. Tente outra pesquisa.</div>'}</div>
+      <div id="the-list">${aba === "search" ? "" : aba === "favorites" ? "" : lista.length ? lista.map(card).join("") : '<div class="no-plugin-results">Nenhum plugin encontrado. Tente outra pesquisa.</div>'}</div>
     </div>
   </form>
-  <span class="spinner"></span>
+  <span class="spinner${aba === "search" ? " is-active" : ""}"></span>
 </div>`,
     init(raiz) {
       const campo = raiz.querySelector("#search-plugins");
@@ -263,6 +245,19 @@ export function paginaInstalarPlugins(ctx) {
         const aberto = document.body.classList.toggle("show-upload-view");
         e.currentTarget.setAttribute("aria-expanded", aberto);
       });
+      // Pesquisa no diretório: o WordPress.org não responde e o WordPress mostra o erro padrão
+      const mostrarErroBusca = async () => {
+        const listaEl = raiz.querySelector("#the-list");
+        const spinner = raiz.querySelector(".wrap > .spinner");
+        listaEl.innerHTML = "";
+        spinner.classList.add("is-active");
+        await espera(1400 + Math.random() * 1200);
+        spinner.classList.remove("is-active");
+        listaEl.innerHTML = '<div class="notice notice-error inline error"><p>Ocorreu um erro inesperado. Algo pode estar errado com o WordPress.org ou com a configuração deste servidor. Se você continuar com problemas, tente os <a href="https://br.wordpress.org/support/forums/">fóruns de suporte</a>.</p><p>(O WordPress não pôde estabelecer uma conexão segura com o WordPress.org. Entre em contato com o administrador do seu servidor.)</p><p class="hide-if-no-js"><button type="button" class="button try-again">Tentar novamente</button></p></div>';
+        listaEl.querySelector(".try-again").addEventListener("click", mostrarErroBusca);
+      };
+      if (aba === "search") mostrarErroBusca();
+
       raiz.addEventListener("click", async (e) => {
         const inst = e.target.closest(".install-now");
         const atv = e.target.closest(".activate-now");
@@ -347,15 +342,13 @@ export function paginaWpcodeCabecalhoRodape(ctx) {
 
 export function paginaWpcodeOutras(ctx) {
   const pagina = ctx.q.get("page");
-  const conteudo = {
-    "wpcode": `<div class="cms-wpcode-empty"><h2>Você ainda não adicionou nenhum snippet.</h2><p>Use a página <a href="#admin.php?page=wpcode-headers-footers">Cabeçalho e rodapé</a> para inserir scripts de rastreamento (Google Analytics, Google Ads, Tag Manager, Meta Pixel) em todo o site.</p><p><a class="cms-wpcode-button" href="#admin.php?page=wpcode-headers-footers">Ir para Cabeçalho e rodapé</a></p></div>`,
-    "wpcode-snippet-manager": `<div class="cms-wpcode-empty"><h2>Adicionar snippet</h2><p>Para scripts de rastreamento que devem aparecer em todas as páginas, use <a href="#admin.php?page=wpcode-headers-footers">Cabeçalho e rodapé</a>: cole o código no campo Cabeçalho (e o segundo bloco do Tag Manager no campo Corpo) e salve.</p></div>`,
-    "wpcode-library": `<div class="cms-wpcode-empty"><h2>Biblioteca</h2><p>Conecte-se à biblioteca do WPCode para acessar snippets prontos.</p></div>`,
-    "wpcode-generator": `<div class="cms-wpcode-empty"><h2>Geradores</h2><p>Gere snippets a partir de formulários prontos.</p></div>`,
-    "wpcode-tools": `<div class="cms-wpcode-empty"><h2>Ferramentas</h2><p>Importe e exporte seus snippets.</p></div>`,
-    "wpcode-settings": `<div class="cms-wpcode-empty"><h2>Configurações</h2><p>Nenhuma configuração adicional é necessária para a versão Lite.</p></div>`
-  }[pagina] || "";
-  return { titulo: "WPCode", bodyClass: "wpcode-admin-page cms-wpcode", html: `${cabecalhoWpcode(pagina)}<div class="wrap cms-wpcode-wrap"><hr class="wp-header-end">${conteudo}</div>` };
+  const c = conteudoWpcode(pagina, ctx);
+  return {
+    titulo: "WPCode",
+    bodyClass: "wpcode-admin-page cms-wpcode",
+    html: `${cabecalhoWpcode(pagina)}<div class="wrap cms-wpcode-wrap"><hr class="wp-header-end">${ctx.aviso || ""}${c.html}</div>`,
+    init: c.init
+  };
 }
 
 /* ================================================================ CODE SNIPPETS (menu "Snippets") */

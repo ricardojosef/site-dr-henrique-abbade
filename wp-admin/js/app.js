@@ -3,6 +3,9 @@ import { store } from "./store.js";
 import { telaLogin, montarPainel, ligarPainel, ligarAvisos } from "./chrome.js";
 import * as P from "./pages.js";
 import * as C from "./pages-codigo.js";
+import * as CFG from "./pages-config.js";
+import * as PL from "./pages-plugins.js";
+import { paginaMidia } from "./pages-midia.js";
 
 let avisoPendente = "";
 let focoPendente = "";
@@ -56,6 +59,11 @@ function escolherPagina(rota, ctx) {
     if (page && page.startsWith("googlesitekit") && ativo("google-site-kit")) return C.paginaSiteKit(ctx);
     if (page === "snippets" && ativo("code-snippets")) return C.paginaSnippetsLista(ctx);
     if ((page === "add-snippet" || page === "edit-snippet") && ativo("code-snippets")) return C.paginaSnippetEditar(ctx);
+    if (page === "import-code-snippets" && ativo("code-snippets")) return PL.paginaSnippetsImportar(ctx);
+    if (page === "snippets-settings" && ativo("code-snippets")) return PL.paginaSnippetsConfig(ctx);
+    if (page && page.startsWith("rank-math") && ativo("seo-by-rank-math")) return PL.paginaRankMath(ctx);
+    if (page === "updraftplus" && ativo("updraftplus")) return PL.paginaUpdraft(ctx);
+    if (page && page.startsWith("litespeed") && ativo("litespeed-cache")) return PL.paginaLiteSpeed(ctx);
     if (page) return P.paginaGenerica(ctx, `${path}?page=${page}`);
     if (path === "tools.php") return P.paginaFerramentas(ctx);
     if (path === "options-general.php") return P.paginaConfigGeral(ctx);
@@ -66,7 +74,13 @@ function escolherPagina(rota, ctx) {
     "update-core.php": P.paginaAtualizacoes,
     "edit.php": P.paginaListaPosts,
     "post-new.php": P.paginaEditarPost,
-    "upload.php": P.paginaMidia,
+    "upload.php": paginaMidia,
+    "options-writing.php": CFG.paginaEscrita,
+    "options-reading.php": CFG.paginaLeitura,
+    "options-discussion.php": CFG.paginaDiscussao,
+    "options-media.php": CFG.paginaConfigMidia,
+    "options-permalink.php": CFG.paginaLinksPermanentes,
+    "options-privacy.php": CFG.paginaPrivacidade,
     "edit-comments.php": P.paginaComentarios,
     "themes.php": P.paginaTemas,
     "theme-editor.php": C.paginaEditorTema,

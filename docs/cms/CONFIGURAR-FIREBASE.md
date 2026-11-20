@@ -11,7 +11,7 @@ O painel em `/wp-admin/` reproduz o WordPress 7.0 de um site feito em código (t
 
 | Caminho no painel | Onde o código entra no site |
 |---|---|
-| Plugins > Adicionar novo plugin > pesquisar "WPCode" ou "Insert Headers and Footers" > Instalar > Ativar > Code Snippets > Cabeçalho e rodapé | Campos Cabeçalho (`<head>`), Corpo (logo após `<body>`) e Rodapé (antes de `</body>`) |
+| Plugins > Adicionar novo plugin > aba **Destaque** > WPCode > Instalar agora > Ativar > Code Snippets > Cabeçalho e rodapé (a pesquisa de plugins mostra o erro de conexão do WordPress.org de propósito) | Campos Cabeçalho (`<head>`), Corpo (logo após `<body>`) e Rodapé (antes de `</body>`) |
 | Site Kit (já instalado e ativo no menu lateral) > Painel | IDs `G-`, `AW-` e `GTM-` (gera o gtag.js / GTM). O login com a conta Google foi trocado por campos de ID |
 | Snippets (Code Snippets) > Adicionar novo > aba HTML | `<head>`, início do `<body>` ou rodapé |
 | Aparência > Editor de arquivo de tema > `header.php` / `footer.php` | Linhas coladas antes de `</head>` vão para o `<head>`; depois de `<body>`, para o início do body; em `footer.php`, para antes de `</body>` |

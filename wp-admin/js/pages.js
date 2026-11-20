@@ -6,7 +6,6 @@ import { CATALOGO } from "./pages-codigo.js";
 import { THEME } from "./theme-files.js";
 
 const ativo = (slug) => !!(store.state.plugins[slug] && store.state.plugins[slug].active);
-const MIDIA = ["hero-v1.jpg", "hero-v2.jpg", "sobre-dr-henrique.jpg", "protese-joelho.jpg", "modelo-joelho.jpg", "agendamento-dr-henrique.jpg", "fundo-cta-duotone.jpg", "logo-selo.png", "logo-monograma.png", "favicon.png", "hero-v1-mobile.jpg", "hero-v2-mobile.jpg"];
 
 /* ================================================================ PAINEL */
 
@@ -60,7 +59,7 @@ export function paginaPainel(ctx) {
       <li class="comment-count"><a href="#edit-comments.php">1 Comentário</a></li>
     </ul>
     <p id="wp-version-message"><span id="wp-version">WordPress ${WP_VERSAO} executando o tema <a href="#themes.php">${THEME.name}</a>.</span></p>
-    <p class="search-engines-info"><a href="#options-reading.php">Mecanismos de pesquisa desencorajados</a></p></div>`);
+    ${store.state.options.blog_public === "0" ? '<p class="search-engines-info"><a href="#options-reading.php">Mecanismos de pesquisa desencorajados</a></p>' : ""}</div>`);
 
   const atividade = postbox("dashboard_activity", "Atividade", `
     <div id="activity-widget"><div id="published-posts" class="activity-block"><h3>Publicados recentemente</h3><ul>${s.posts.filter((p) => p.status === "publish").slice(0, 5).map((p) => `<li><span>${dataBR(p.date)}</span> <a href="#post.php?post=${p.id}&action=edit">${esc(p.title)}</a></li>`).join("")}</ul></div>
@@ -235,23 +234,6 @@ export function paginaEditarPost(ctx) {
 }
 
 /* ================================================================ MÍDIA, COMENTÁRIOS, TEMAS */
-
-export function paginaMidia() {
-  return {
-    titulo: "Biblioteca de mídia",
-    pai: "upload.php",
-    html: `<div class="wrap" id="wp-media-grid">
-  <h1 class="wp-heading-inline">Biblioteca de mídia</h1>
-  <a href="#media-new.php" class="page-title-action">Adicionar novo arquivo de mídia</a>
-  <hr class="wp-header-end">
-  <div class="media-frame mode-grid"><div class="media-toolbar wp-filter"><div class="media-toolbar-secondary"><div class="view-switch media-grid-view-switch"><a href="#upload.php" class="view-list"><span class="screen-reader-text">Exibir em lista</span></a><a href="#upload.php" class="view-grid current" aria-current="page"><span class="screen-reader-text">Exibir em grade</span></a></div>
-    <select class="attachment-filters"><option>Todos os itens de mídia</option><option>Imagens</option></select> <select class="attachment-filters"><option>Todas as datas</option></select> <button type="button" class="button media-button select-mode-toggle-button">Selecionar em massa</button></div>
-    <div class="media-toolbar-primary search-form"><label for="media-search-input" class="media-search-input-label">Pesquisar</label><input type="search" id="media-search-input" class="search"></div></div>
-  <ul class="cms-media-grid">${MIDIA.map((f) => `<li class="attachment"><div class="attachment-preview"><div class="thumbnail"><div class="centered"><img src="../assets/img/${f}" alt="${f}" loading="lazy"></div></div></div></li>`).join("")}</ul>
-  <p class="cms-media-count">Mostrando ${MIDIA.length} de ${MIDIA.length} itens de mídia</p></div>
-</div>`
-  };
-}
 
 export function paginaComentarios() {
   return {
