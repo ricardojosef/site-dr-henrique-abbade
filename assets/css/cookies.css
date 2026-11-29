@@ -1,0 +1,92 @@
+/* Banner e preferências de cookies (LGPD) — usa as cores e fontes do site */
+
+.cookies {
+  position: fixed; z-index: 90; left: 20px; bottom: 20px;
+  width: min(440px, calc(100vw - 40px));
+  background: var(--branco, #fff); color: var(--texto, #1A2333);
+  border-radius: var(--raio, 18px);
+  box-shadow: 0 24px 60px -18px rgba(2, 19, 43, .45), 0 0 0 1px rgba(4, 44, 99, .08);
+  padding: 22px 22px 18px;
+  font-family: var(--sans, "Inter", system-ui, sans-serif);
+  opacity: 0; visibility: hidden; transform: translateY(16px);
+  transition: opacity .35s ease, transform .35s ease, visibility .35s;
+}
+.cookies--visivel { opacity: 1; visibility: visible; transform: none; }
+.cookies__titulo { margin: 0 0 6px; font: 600 20px/1.25 var(--serif, Georgia, serif); color: var(--azul-escuro, #042C63); }
+.cookies__texto { margin: 0; font-size: 14px; line-height: 1.6; color: var(--texto-suave, #4F5B6E); }
+.cookies__texto a, .cookies-modal__caixa > p a { color: var(--azul, #1B458C); font-weight: 600; text-underline-offset: 3px; }
+.cookies__acoes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+
+.cookies__btn {
+  min-height: 46px; padding: 10px 16px; border-radius: 999px; cursor: pointer;
+  font: 600 14.5px/1.2 var(--sans, system-ui, sans-serif);
+  border: 1.5px solid var(--azul-escuro, #042C63);
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+.cookies__btn--primario { background: var(--azul-escuro, #042C63); color: #fff; }
+.cookies__btn--primario:hover { background: var(--azul, #1B458C); border-color: var(--azul, #1B458C); }
+.cookies__btn--secundario { background: transparent; color: var(--azul-escuro, #042C63); }
+.cookies__btn--secundario:hover { background: rgba(4, 44, 99, .06); }
+.cookies__link {
+  grid-column: 1 / -1; justify-self: center; background: none; border: 0; padding: 6px 8px; cursor: pointer;
+  font: 600 14px/1.2 var(--sans, system-ui, sans-serif); color: var(--azul, #1B458C);
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.cookies__btn:focus-visible, .cookies__link:focus-visible, .cookies-modal__fechar:focus-visible, .rodape__cookies:focus-visible {
+  outline: 3px solid var(--areia, #D6C7A1); outline-offset: 3px;
+}
+
+/* Preferências */
+.cookies-modal { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 16px; }
+.cookies-modal[hidden] { display: none; }
+.cookies-modal__fundo { position: absolute; inset: 0; background: rgba(2, 19, 43, .6); backdrop-filter: blur(3px); }
+.cookies-modal__caixa {
+  position: relative; width: min(560px, 100%); max-height: calc(100vh - 32px); overflow: auto;
+  background: #fff; color: var(--texto, #1A2333); border-radius: var(--raio, 18px);
+  padding: 28px 26px 22px; font-family: var(--sans, system-ui, sans-serif);
+  box-shadow: 0 30px 80px -20px rgba(2, 19, 43, .6);
+}
+.cookies-modal__caixa h2 { margin: 0 32px 8px 0; font: 600 26px/1.2 var(--serif, Georgia, serif); color: var(--azul-escuro, #042C63); }
+.cookies-modal__caixa > p { margin: 0 0 18px; font-size: 14px; line-height: 1.6; color: var(--texto-suave, #4F5B6E); }
+.cookies-modal__fechar {
+  position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; border-radius: 50%;
+  border: 0; background: var(--gelo, #F4F4F4); color: var(--azul-escuro, #042C63); font-size: 24px; line-height: 1; cursor: pointer;
+}
+.cookies-cat { border: 1px solid var(--linha, rgba(4, 44, 99, .12)); border-radius: 14px; padding: 14px 16px; margin-bottom: 10px; }
+.cookies-cat__topo { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.cookies-cat h3 { margin: 0; font: 600 16px/1.3 var(--sans, system-ui, sans-serif); color: var(--azul-escuro, #042C63); }
+.cookies-cat h3 label { cursor: pointer; }
+.cookies-cat p { margin: 6px 0 0; font-size: 13.5px; line-height: 1.55; color: var(--texto-suave, #4F5B6E); }
+.cookies-cat__sempre { font-size: 12.5px; font-weight: 600; color: var(--areia-escura, #B9A577); white-space: nowrap; }
+.cookies-switch { position: relative; width: 46px; height: 26px; flex: none; }
+.cookies-switch input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; z-index: 1; }
+.cookies-switch span { position: absolute; inset: 0; border-radius: 26px; background: #c5cad3; transition: background-color .2s ease; }
+.cookies-switch span::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .25); transition: transform .2s ease; }
+.cookies-switch input:checked + span { background: var(--azul-escuro, #042C63); }
+.cookies-switch input:checked + span::after { transform: translateX(20px); }
+.cookies-switch input:focus-visible + span { outline: 3px solid var(--areia, #D6C7A1); outline-offset: 2px; }
+.cookies-modal__acoes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+html.cookies-modal-aberto { overflow: hidden; }
+
+/* Link no rodapé para rever a escolha a qualquer momento */
+.rodape__cookies {
+  justify-self: start; background: none; border: 0; padding: 0; cursor: pointer;
+  font: inherit; font-size: 13px; color: rgba(255, 255, 255, .7); text-decoration: underline; text-underline-offset: 3px;
+}
+.rodape__cookies:hover { color: #fff; }
+.rodape__legal a { color: rgba(255, 255, 255, .7); text-decoration: underline; text-underline-offset: 3px; }
+.rodape__legal a:hover { color: #fff; }
+
+/* Celular: o aviso ocupa a base da tela e o botão do WhatsApp sobe para não ficar coberto */
+@media (max-width: 600px) {
+  .cookies { left: 0; right: 0; bottom: 0; width: 100%; border-radius: 18px 18px 0 0; padding: 18px 16px calc(14px + env(safe-area-inset-bottom)); }
+  .cookies__titulo { font-size: 18px; }
+  .cookies__texto { font-size: 13.5px; }
+  html.cookies-aberto .flutuante { bottom: calc(var(--cookies-altura, 220px) + 14px); }
+  html.cookies-aberto .flutuante__menu { bottom: calc(var(--cookies-altura, 220px) + 86px); }
+  .cookies-modal__acoes { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cookies, .cookies-switch span, .cookies-switch span::after { transition: none; }
+}

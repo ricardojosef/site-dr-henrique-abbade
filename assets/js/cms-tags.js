@@ -36,8 +36,21 @@
     nos.forEach(function (n) { destino.insertBefore(n, ref); });
   }
 
+  // LGPD: as tags só entram depois que o visitante permite análise ou marketing
+  // (cookies-consentimento.js). As tags do Google respeitam cada categoria pelo Consent Mode v2.
+  var aplicado = false;
   function aplicar(dados) {
     if (!dados) return;
+    if (window.HAConsent) {
+      window.HAConsent.quando(function (s) {
+        if (!aplicado && (s.analise || s.marketing)) { aplicado = true; inserirTudo(dados); }
+      });
+    } else {
+      inserirTudo(dados);
+    }
+  }
+
+  function inserirTudo(dados) {
     inserir(dados.head, document.head, false);
     var noBody = function () {
       inserir(dados.bodyOpen, document.body, true);

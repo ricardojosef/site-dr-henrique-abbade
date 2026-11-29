@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Política de Privacidade | Dr. Henrique Abbade</title>
+  <meta name="description" content="Política de privacidade e de cookies do site do Dr. Henrique Gardim Abbade, ortopedista especialista em joelho em Florianópolis, conforme a LGPD.">
+  <meta name="theme-color" content="#042C63">
+  <link rel="canonical" href="https://drhenriqueabbade.com.br/politica-de-privacidade.html">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/logo-monograma.png">
+
+  <!-- Consentimento de cookies (LGPD): precisa vir antes das tags -->
+  <link rel="stylesheet" href="assets/css/cookies.css">
+  <script src="assets/js/cookies-consentimento.js"></script>
+  <script src="assets/js/cms-config.js"></script>
+  <script src="assets/js/cms-tags.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --branco: #FFFFFF;
+      --gelo: #F4F4F4;
+      --areia: #D6C7A1;
+      --areia-escura: #B9A577;
+      --azul: #1B458C;
+      --azul-escuro: #042C63;
+      --noite: #02132B;
+      --texto: #1A2333;
+      --texto-suave: #4F5B6E;
+      --linha: rgba(4, 44, 99, .12);
+      --serif: "Playfair Display", Georgia, "Times New Roman", serif;
+      --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --raio: 18px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; font-family: var(--sans); font-size: 17px; line-height: 1.7; color: var(--texto); background: var(--gelo); -webkit-font-smoothing: antialiased; }
+    a { color: var(--azul); text-underline-offset: 3px; }
+    a:hover { color: var(--azul-escuro); }
+    :focus-visible { outline: 3px solid var(--areia); outline-offset: 3px; border-radius: 4px; }
+    .container { width: min(100% - 32px, 1200px); margin-inline: auto; }
+
+    /* Topo */
+    .topo { background: var(--noite); color: var(--branco); }
+    .topo__barra { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 0; }
+    .marca { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--branco); }
+    .marca img { width: 48px; height: 48px; }
+    .marca span { font: 600 19px/1.1 var(--serif); }
+    .marca small { display: block; font: 500 10.5px/1.4 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--areia); margin-top: 4px; }
+    .voltar { color: rgba(255,255,255,.85); text-decoration: none; font-size: 15px; font-weight: 500; white-space: nowrap; }
+    .voltar:hover { color: var(--areia); }
+    .topo__titulo { padding: clamp(40px, 7vw, 72px) 0 clamp(36px, 6vw, 60px); border-top: 1px solid rgba(214,199,161,.15); }
+    .rotulo { display: inline-flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--areia); margin: 0 0 14px; }
+    .rotulo::before { content: ""; width: 36px; height: 1.5px; background: var(--areia); }
+    h1 { margin: 0; font: 600 clamp(34px, 5vw, 54px)/1.12 var(--serif); }
+    .atualizado { margin: 14px 0 0; color: rgba(255,255,255,.7); font-size: 15px; }
+
+    /* Conteúdo */
+    .politica { display: grid; grid-template-columns: 260px 1fr; gap: 40px; padding: 48px 0 72px; align-items: start; }
+    .indice { position: sticky; top: 24px; background: var(--branco); border-radius: var(--raio); padding: 22px 20px; border: 1px solid var(--linha); }
+    .indice p { margin: 0 0 10px; font: 600 13px/1.4 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--azul-escuro); }
+    .indice ol { margin: 0; padding-left: 20px; font-size: 14.5px; line-height: 1.5; }
+    .indice li { margin: 6px 0; }
+    .indice a { color: var(--texto-suave); text-decoration: none; }
+    .indice a:hover { color: var(--azul); text-decoration: underline; }
+    .texto { background: var(--branco); border-radius: var(--raio); padding: clamp(24px, 4vw, 48px); border: 1px solid var(--linha); min-width: 0; }
+    .texto > section + section { margin-top: 40px; padding-top: 36px; border-top: 1px solid var(--linha); }
+    .texto h2 { margin: 0 0 14px; font: 600 clamp(23px, 2.6vw, 28px)/1.25 var(--serif); color: var(--azul-escuro); scroll-margin-top: 24px; }
+    .texto h3 { margin: 24px 0 8px; font: 600 17px/1.4 var(--sans); color: var(--azul-escuro); }
+    .texto p { margin: 0 0 14px; }
+    .texto ul { margin: 0 0 14px; padding-left: 22px; }
+    .texto li { margin: 6px 0; }
+    .destaque { background: rgba(214,199,161,.18); border-left: 4px solid var(--areia-escura); border-radius: 0 12px 12px 0; padding: 16px 20px; margin: 0 0 16px; }
+    .destaque p:last-child { margin-bottom: 0; }
+    .tabela { width: 100%; overflow-x: auto; margin: 0 0 14px; border: 1px solid var(--linha); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.5; min-width: 560px; }
+    th, td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--linha); }
+    th { background: var(--gelo); color: var(--azul-escuro); font-weight: 600; }
+    tr:last-child td { border-bottom: 0; }
+    code { font-size: 13.5px; background: var(--gelo); padding: 1px 6px; border-radius: 4px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 24px; border-radius: 999px; cursor: pointer;
+      font: 600 15px/1.2 var(--sans); border: 1.5px solid var(--azul-escuro); background: var(--azul-escuro); color: var(--branco); text-decoration: none;
+    }
+    .btn:hover { background: var(--azul); border-color: var(--azul); color: var(--branco); }
+
+    /* Rodapé */
+    .rodape { background: #010C1C; color: rgba(255,255,255,.65); font-size: 14px; padding: 32px 0 36px; }
+    .rodape__base { display: grid; gap: 8px; }
+    .rodape__base em { color: rgba(255,255,255,.5); }
+    .rodape__links { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+    .rodape a { color: rgba(255,255,255,.75); }
+    .rodape a:hover { color: var(--branco); }
+
+    @media (max-width: 900px) {
+      .politica { grid-template-columns: 1fr; padding-top: 32px; }
+      .indice { position: static; }
+    }
+    @media (max-width: 520px) {
+      .marca span { font-size: 16px; }
+      .voltar span { display: none; }
+    }
+    @media print {
+      .topo, .indice, .rodape, .cookies, .btn { display: none !important; }
+      .politica { display: block; padding: 0; }
+      .texto { border: 0; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topo">
+    <div class="container topo__barra">
+      <a href="./" class="marca" aria-label="Dr. Henrique Abbade — página inicial">
+        <img src="assets/img/logo-monograma.png" width="48" height="48" alt="">
+        <span>Dr. Henrique Gardim Abbade<small>Ortopedista · Cirurgião de Joelho</small></span>
+      </a>
+      <a href="./" class="voltar">← <span>Voltar ao site</span></a>
+    </div>
+    <div class="container topo__titulo">
+      <p class="rotulo">LGPD</p>
+      <h1>Política de Privacidade</h1>
+      <p class="atualizado">Última atualização: 29 de novembro de 2026</p>
+    </div>
+  </header>
+
+  <main class="container politica">
+    <nav class="indice" aria-label="Índice da política">
+      <p>Nesta página</p>
+      <ol>
+        <li><a href="#quem-somos">Quem é o controlador</a></li>
+        <li><a href="#dados">Quais dados são tratados</a></li>
+        <li><a href="#finalidades">Para que e com qual base legal</a></li>
+        <li><a href="#cookies">Cookies</a></li>
+        <li><a href="#compartilhamento">Compartilhamento</a></li>
+        <li><a href="#internacional">Transferência internacional</a></li>
+        <li><a href="#retencao">Por quanto tempo</a></li>
+        <li><a href="#seguranca">Segurança</a></li>
+        <li><a href="#direitos">Seus direitos</a></li>
+        <li><a href="#saude">Dados de saúde e sigilo médico</a></li>
+        <li><a href="#menores">Crianças e adolescentes</a></li>
+        <li><a href="#alteracoes">Alterações</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ol>
+    </nav>
+
+    <article class="texto">
+      <section>
+        <p>Esta política explica como o site <strong>drhenriqueabbade.com.br</strong> trata dados pessoais de quem o visita, em conformidade com a Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018, “LGPD”), o Marco Civil da Internet (Lei nº 12.965/2014) e o Código de Ética Médica.</p>
+        <div class="destaque">
+          <p><strong>Em resumo:</strong> o site não tem formulários e não pede seu nome, e-mail ou informações de saúde. Usamos cookies necessários para o site funcionar e, <strong>somente se você permitir</strong>, cookies de análise e de marketing. Você pode mudar sua escolha a qualquer momento.</p>
+        </div>
+        <p><button type="button" class="btn" data-cookies-preferencias>Preferências de cookies</button></p>
+      </section>
+
+      <section id="quem-somos">
+        <h2>1. Quem é o controlador dos dados</h2>
+        <p>O controlador, responsável pelas decisões sobre o tratamento dos dados pessoais realizados por meio deste site, é o <strong>Dr. Henrique Gardim Abbade</strong>, médico ortopedista e traumatologista, CRM-SC 28761 | RQE 23445, com atendimento em Florianópolis – SC.</p>
+        <p>Pedidos e dúvidas sobre privacidade podem ser enviados pelo canal indicado na seção <a href="#contato">Contato</a>.</p>
+      </section>
+
+      <section id="dados">
+        <h2>2. Quais dados são tratados</h2>
+        <h3>2.1 Dados de navegação coletados automaticamente</h3>
+        <p>Ao acessar o site, seu navegador envia informações técnicas que são necessárias para exibir as páginas, como endereço IP, tipo de navegador e dispositivo, sistema operacional, idioma, páginas acessadas, data e horário de acesso e a página de origem.</p>
+        <h3>2.2 Dados coletados com o seu consentimento</h3>
+        <p>Se você permitir cookies de <strong>análise</strong> e/ou de <strong>marketing</strong>, ferramentas como Google Analytics, Google Ads, Google Tag Manager e Meta (Facebook/Instagram) podem coletar identificadores de cookie, interações com as páginas (cliques, rolagem, tempo de permanência) e dados aproximados de localização e dispositivo, para fins estatísticos e de medição de campanhas.</p>
+        <h3>2.3 Dados que você decide nos enviar</h3>
+        <p>O site não possui formulários de contato ou de cadastro. Quando você clica em “Agendar” ou em um botão do WhatsApp, é direcionado à conversa com a secretaria do consultório escolhido. As informações que você enviar por lá (como nome, telefone e motivo da consulta) passam a ser tratadas para o agendamento e o atendimento, fora deste site, sob as mesmas regras de sigilo descritas na seção <a href="#saude">Dados de saúde e sigilo médico</a>.</p>
+      </section>
+
+      <section id="finalidades">
+        <h2>3. Para que usamos os dados e com qual base legal</h2>
+        <div class="tabela">
+          <table>
+            <thead><tr><th scope="col">Finalidade</th><th scope="col">Dados</th><th scope="col">Base legal (LGPD)</th></tr></thead>
+            <tbody>
+              <tr><td>Exibir o site, garantir seu funcionamento e segurança</td><td>Dados de navegação</td><td>Legítimo interesse (art. 7º, IX) e cumprimento de obrigação legal de guarda de registros de acesso (art. 7º, II; Marco Civil, art. 15)</td></tr>
+              <tr><td>Guardar sua escolha sobre cookies</td><td>Registro da preferência no seu navegador</td><td>Cumprimento de obrigação legal / exercício regular de direitos (art. 7º, II e VI), para comprovar o consentimento</td></tr>
+              <tr><td>Estatísticas de uso do site</td><td>Cookies e identificadores de análise</td><td>Consentimento (art. 7º, I)</td></tr>
+              <tr><td>Medição de campanhas e anúncios personalizados</td><td>Cookies e identificadores de marketing</td><td>Consentimento (art. 7º, I)</td></tr>
+              <tr><td>Agendamento e atendimento (via WhatsApp)</td><td>Nome, telefone e informações que você enviar</td><td>Procedimentos preliminares a contrato a pedido do titular (art. 7º, V) e tutela da saúde (art. 11, II, “f”), quando houver dados de saúde</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Não vendemos dados pessoais e não usamos seus dados para decisões automatizadas que afetem seus interesses.</p>
+      </section>
+
+      <section id="cookies">
+        <h2>4. Cookies</h2>
+        <p>Cookies são pequenos arquivos gravados no seu navegador. Eles se dividem em três categorias neste site:</p>
+        <ul>
+          <li><strong>Necessários:</strong> sempre ativos, porque o site depende deles para funcionar e para lembrar a sua escolha sobre cookies.</li>
+          <li><strong>Análise:</strong> só são ativados com o seu consentimento. Servem para entender, de forma estatística, como o site é usado.</li>
+          <li><strong>Marketing:</strong> só são ativados com o seu consentimento. Servem para medir campanhas e exibir anúncios relevantes em outros sites e redes sociais.</li>
+        </ul>
+        <p>Enquanto você não fizer uma escolha, as ferramentas de análise e de marketing <strong>não são carregadas</strong>. Também usamos o “Modo de consentimento” do Google, que informa a cada ferramenta do Google o que você permitiu.</p>
+        <div class="tabela">
+          <table>
+            <thead><tr><th scope="col">Nome</th><th scope="col">Fornecedor</th><th scope="col">Categoria</th><th scope="col">Finalidade</th><th scope="col">Duração</th></tr></thead>
+            <tbody>
+              <tr><td><code>ha_consentimento_cookies</code></td><td>Este site</td><td>Necessário</td><td>Guarda sua escolha sobre cookies (armazenamento local do navegador)</td><td>12 meses</td></tr>
+              <tr><td><code>_ga</code>, <code>_ga_*</code></td><td>Google Analytics</td><td>Análise</td><td>Distinguir visitantes e sessões para estatísticas</td><td>Até 2 anos</td></tr>
+              <tr><td><code>_gcl_au</code>, <code>_gcl_*</code></td><td>Google Ads</td><td>Marketing</td><td>Medir conversões de anúncios</td><td>90 dias</td></tr>
+              <tr><td><code>_fbp</code>, <code>_fbc</code></td><td>Meta (Facebook/Instagram)</td><td>Marketing</td><td>Medir e personalizar anúncios</td><td>90 dias</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>A lista pode variar conforme as ferramentas ativas no momento. Você pode rever ou retirar seu consentimento quando quiser no botão abaixo ou no link “Preferências de cookies”, no rodapé de todas as páginas. Ao retirar o consentimento, os cookies de análise e de marketing gravados pelo site são apagados. Também é possível bloquear ou apagar cookies nas configurações do seu navegador.</p>
+        <p><button type="button" class="btn" data-cookies-preferencias>Rever minhas preferências</button></p>
+      </section>
+
+      <section id="compartilhamento">
+        <h2>5. Com quem os dados podem ser compartilhados</h2>
+        <p>Para que o site funcione, alguns fornecedores recebem dados de navegação (como o endereço IP) e atuam como operadores ou controladores independentes, conforme as próprias políticas:</p>
+        <ul>
+          <li><strong>Provedor de hospedagem do site</strong>, que armazena e entrega as páginas e mantém registros técnicos de acesso.</li>
+          <li><strong>Google</strong>: fontes de texto (Google Fonts), banco de dados que entrega as configurações do site (Google Firebase) e, se você permitir, Google Analytics, Google Ads e Google Tag Manager. Saiba mais em <a href="https://policies.google.com/privacy?hl=pt-BR" target="_blank" rel="noopener">policies.google.com/privacy</a>.</li>
+          <li><strong>Cloudflare (cdnjs)</strong>, que entrega bibliotecas usadas nas animações do site.</li>
+          <li><strong>Meta (Facebook/Instagram)</strong>, somente se você permitir cookies de marketing. Saiba mais em <a href="https://www.facebook.com/privacy/policy" target="_blank" rel="noopener">facebook.com/privacy/policy</a>.</li>
+          <li><strong>WhatsApp, Google Maps, Instagram e Doctoralia</strong>, apenas quando você clica nos links que levam a esses serviços. A partir daí, valem as políticas de cada um.</li>
+        </ul>
+        <p>Os dados também podem ser compartilhados com autoridades públicas quando houver obrigação legal ou ordem judicial.</p>
+      </section>
+
+      <section id="internacional">
+        <h2>6. Transferência internacional</h2>
+        <p>Alguns fornecedores, como Google, Meta e Cloudflare, podem processar dados em servidores fora do Brasil. Essas transferências seguem o art. 33 da LGPD, com base nas garantias contratuais e nos padrões de proteção adotados por esses fornecedores.</p>
+      </section>
+
+      <section id="retencao">
+        <h2>7. Por quanto tempo os dados são guardados</h2>
+        <ul>
+          <li>Registros de acesso ao site: pelo prazo mínimo de 6 meses exigido pelo Marco Civil da Internet (art. 15).</li>
+          <li>Sua escolha sobre cookies: 12 meses. Depois disso, pediremos o consentimento novamente.</li>
+          <li>Dados de análise e de marketing: pelo prazo de cada ferramenta (veja a tabela de cookies), ou até você retirar o consentimento.</li>
+          <li>Prontuário e dados de atendimento: pelo prazo mínimo de 20 anos a partir do último registro, conforme a Lei nº 13.787/2018 e as normas do Conselho Federal de Medicina.</li>
+        </ul>
+      </section>
+
+      <section id="seguranca">
+        <h2>8. Segurança</h2>
+        <p>Adotamos medidas técnicas e administrativas razoáveis para proteger os dados contra acessos não autorizados, perda ou alteração, como conexão criptografada (HTTPS), acesso restrito às áreas administrativas e escolha de fornecedores com padrões reconhecidos de segurança. Nenhum sistema é totalmente imune a incidentes. Se ocorrer um incidente com risco relevante, os titulares e a Autoridade Nacional de Proteção de Dados (ANPD) serão comunicados, conforme o art. 48 da LGPD.</p>
+      </section>
+
+      <section id="direitos">
+        <h2>9. Seus direitos</h2>
+        <p>Como titular dos dados, você pode, a qualquer momento e gratuitamente (art. 18 da LGPD):</p>
+        <ul>
+          <li>confirmar se tratamos seus dados e acessar esses dados;</li>
+          <li>corrigir dados incompletos, inexatos ou desatualizados;</li>
+          <li>pedir a anonimização, o bloqueio ou a eliminação de dados desnecessários, excessivos ou tratados em desconformidade com a lei;</li>
+          <li>pedir a portabilidade dos dados a outro fornecedor de serviço;</li>
+          <li>pedir a eliminação dos dados tratados com base no seu consentimento;</li>
+          <li>saber com quais entidades seus dados foram compartilhados;</li>
+          <li>ser informado sobre a possibilidade de não dar consentimento e suas consequências;</li>
+          <li>revogar o consentimento;</li>
+          <li>opor-se a um tratamento realizado em desconformidade com a lei.</li>
+        </ul>
+        <p>Para exercer seus direitos, use o canal da seção <a href="#contato">Contato</a>. Responderemos no prazo legal. Você também pode apresentar reclamação à ANPD pelo site <a href="https://www.gov.br/anpd" target="_blank" rel="noopener">gov.br/anpd</a>.</p>
+      </section>
+
+      <section id="saude">
+        <h2>10. Dados de saúde e sigilo médico</h2>
+        <p>Informações de saúde são dados pessoais sensíveis. Este site <strong>não coleta</strong> dados de saúde. Se você compartilhar informações sobre sua condição ao agendar ou durante o atendimento, elas serão usadas exclusivamente para o seu cuidado, protegidas pelo sigilo médico (Código de Ética Médica, art. 73) e nunca usadas para publicidade.</p>
+        <p>Os depoimentos exibidos no site são avaliações públicas feitas pelos próprios pacientes na plataforma Doctoralia.</p>
+      </section>
+
+      <section id="menores">
+        <h2>11. Crianças e adolescentes</h2>
+        <p>O site é destinado ao público adulto e não coleta intencionalmente dados de crianças. O atendimento de pacientes menores de 18 anos é feito com a participação dos pais ou responsáveis legais, conforme o art. 14 da LGPD.</p>
+      </section>
+
+      <section id="alteracoes">
+        <h2>12. Alterações desta política</h2>
+        <p>Esta política pode ser atualizada para refletir mudanças no site, nas ferramentas utilizadas ou na legislação. A data da última atualização aparece no topo da página. Se houver mudança relevante nas finalidades dos cookies, pediremos seu consentimento novamente.</p>
+      </section>
+
+      <section id="contato">
+        <h2>13. Contato</h2>
+        <p>Para dúvidas, pedidos ou exercício dos seus direitos sobre dados pessoais, entre em contato com o encarregado pelo tratamento de dados:</p>
+        <p><strong>Dr. Henrique Gardim Abbade</strong><br>
+          E-mail: <a href="mailto:deckerdigital@gmail.com" id="email-privacidade">deckerdigital@gmail.com</a><br>
+          Instagram: <a href="https://www.instagram.com/drhenriqueabbade" target="_blank" rel="noopener">@drhenriqueabbade</a></p>
+        <p>Endereços de atendimento:</p>
+        <ul>
+          <li>Centro Médico Baía Sul – Rua Menino Deus, 63, Centro, Florianópolis – SC, 88020-210</li>
+          <li>Clínica Vital Vida – Rua Pastor William Richard Schisler Filho, 452, Itacorubi, Florianópolis – SC, 88034-100</li>
+          <li>Clínica Vital Vida – SC-405, 4421, Complexo Ekos Saúde Interativa, Campeche, Florianópolis – SC, 88065-000</li>
+        </ul>
+      </section>
+    </article>
+  </main>
+
+  <footer class="rodape">
+    <div class="container rodape__base">
+      <div class="rodape__links"><a href="./">Início</a><a href="politica-de-privacidade.html" aria-current="page">Política de privacidade</a><button type="button" class="rodape__cookies" data-cookies-preferencias>Preferências de cookies</button></div>
+      <em>As informações deste site têm caráter informativo e não substituem a consulta médica. Diretor técnico médico: Dr. Henrique Gardim Abbade – CRM-SC 28761 | RQE 23445.</em>
+      <span>© 2026 Dr. Henrique Abbade. Todos os direitos reservados.</span>
+    </div>
+  </footer>
+</body>
+</html>
